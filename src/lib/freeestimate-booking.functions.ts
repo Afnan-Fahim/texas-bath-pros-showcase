@@ -28,15 +28,19 @@ export const getFreeEstimateTimes = createServerFn({ method: 'GET' })
   .inputValidator((input: unknown) => z.object({ fresh: z.boolean().optional() }).optional().parse(input))
   .handler(async ({ data }) => {
     if (!data?.fresh) {
-      // Reuse the saved snapshot for 60s per server instance so first paint skips a database round trip;
+      // Reuse the saved snapshot for 10 min per server instance so first paint skips a database round trip;
       // the browser still refreshes live times after load and booking re-checks availability.
       const cachedNow = Date.now()
-      if (snapshotCache && cachedNow - snapshotCache.at < 60_000) {
+      if (snapshotCache && cachedNow - snapshotCache.at < 600_000) {
         const t = snapshotCache.times.filter(x => Date.parse(x) > cachedNow + 5 * 60 * 1000)
         if (t.length) return { times: t }
       }
       const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
-      const { data: row } = await supabaseAdmin.from('freeestimate_availability').select('times').eq('id', 1).maybeSingle()
+      // Never hold first paint more than 500ms on the database; the browser's live refresh fills times.
+      const read = Promise.resolve(supabaseAdmin.from('freeestimate_availability').select('times').eq('id', 1).maybeSingle())
+        .then(r => r.data).catch(() => null)
+      const row = await Promise.race([read, new Promise<null>(r => setTimeout(() => r(null), 500))])
+      if (row === null) { void read.then(r => { if (r?.times) snapshotCache = { at: Date.now(), times: r.times as string[] } }); return { times: [] as string[] } }
       const now = Date.now()
       const times = ((row?.times as string[] | null) ?? []).filter(t => Date.parse(t) > now + 5 * 60 * 1000)
       if (times.length) { snapshotCache = { at: now, times }; return { times } }
