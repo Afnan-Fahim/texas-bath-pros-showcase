@@ -27,6 +27,8 @@ let snapshotCache: { at: number; times: string[] } | null = null
 export const getFreeEstimateTimes = createServerFn({ method: 'GET' })
   .inputValidator((input: unknown) => z.object({ fresh: z.boolean().optional() }).optional().parse(input))
   .handler(async ({ data }) => {
+    // The static build of /freeestimate never bakes in times; the browser loads them after hydration.
+    if (process.env['TSS_PRERENDERING'] === 'true') return { times: [] as string[] }
     if (!data?.fresh) {
       // Reuse the saved snapshot for 10 min per server instance so first paint skips a database round trip;
       // the browser still refreshes live times after load and booking re-checks availability.

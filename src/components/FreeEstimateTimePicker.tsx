@@ -25,8 +25,18 @@ export function FreeEstimateTimePicker({ identity, onBooked, onEnsureSaved, init
 
   const refresh = () => loadTimes({ data: { fresh: true } }).then(r => { setTimes(r.times); setDay(d => d && r.times.some(t => dayKey(t) === d) ? d : '') }).catch(() => setTimes([]))
 
-  // Silently swap in the latest Calendly times after the saved copy has shown.
-  useEffect(() => { loadTimes({ data: { fresh: true } }).then(r => { if (r.times.length) { setTimes(r.times); setDay(d => d && r.times.some(t => dayKey(t) === d) ? d : '') } }).catch(() => {}) }, [])
+  // When the page arrives without times (static first load), fetch the saved copy (fast) and live
+  // Calendly times together; live times win whenever they arrive. Until either answers, show the
+  // empty calendar instead of the "No open times" message.
+  const [loading, setLoading] = useState(initialTimes.length === 0)
+  useEffect(() => {
+    let liveDone = false
+    const apply = (r: { times: string[] }) => { if (r.times.length) { setTimes(r.times); setDay(d => d && r.times.some(t => dayKey(t) === d) ? d : '') } }
+    const live = loadTimes({ data: { fresh: true } }).then(r => { liveDone = true; apply(r); if (r.times.length) setLoading(false) }).catch(() => {})
+    if (initialTimes.length) return
+    const saved = loadTimes({ data: {} }).then(r => { if (!liveDone) apply(r); if (r.times.length) setLoading(false) }).catch(() => {})
+    void Promise.allSettled([live, saved]).then(() => setLoading(false))
+  }, [])
 
   const days = useMemo(() => {
     const map = new Map<string, string>()
@@ -54,10 +64,11 @@ export function FreeEstimateTimePicker({ identity, onBooked, onEnsureSaved, init
     } finally { setBusy(false) }
   }
 
+  if (!times.length && loading) return <div><MonthGrid available={new Set()} selected="" onSelect={() => {}} /><p className="mt-3 text-center text-sm text-muted-foreground">Loading open times…</p></div>
   if (!times.length) return <p className="text-base text-navy">No open times right now. Please call or text (210) 717-0507 and we'll get you scheduled.</p>
   return (
     <div>
-      <MonthGrid available={new Set(days.map(([k]) => k))} selected={day} onSelect={(k) => { setDay(k); setPicked('') }} />
+      <MonthGrid key={days[0]?.[0].slice(0, 7) ?? ''} available={new Set(days.map(([k]) => k))} selected={day} onSelect={(k) => { setDay(k); setPicked('') }} />
       {day && <p className="mt-5 text-sm font-semibold text-navy">Open times for {dayLabel(days.find(([k]) => k === day)?.[1] ?? times[0])}</p>}
       <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
         {times.filter(t => dayKey(t) === day).map(t => (

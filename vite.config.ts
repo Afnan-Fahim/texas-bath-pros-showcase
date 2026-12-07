@@ -16,6 +16,10 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    // /freeestimate is identical for every visitor, so serve it as a static file
+    // (no server start-up wait for Facebook ad visitors). Calendar times load after hydration.
+    pages: [{ path: "/freeestimate" }],
+    prerender: { enabled: true, autoStaticPathsDiscovery: false },
   },
   vite: {
     resolve: {

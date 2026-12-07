@@ -9,6 +9,8 @@ export const getRouter = () => {
     routeTree,
     context: { queryClient },
     scrollRestoration: true,
+    // Prerendering requests "/freeestimate/"; preserve avoids a redirect so the static page can build.
+    trailingSlash: "preserve",
     defaultPreloadStaleTime: 0,
   });
 
