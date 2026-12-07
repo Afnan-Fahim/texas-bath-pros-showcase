@@ -38,10 +38,11 @@ export const getFreeEstimateTimes = createServerFn({ method: 'GET' })
         if (t.length) return { times: t }
       }
       const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
-      // Never hold first paint more than 500ms on the database; the browser's live refresh fills times.
+      // The page is static now, so this runs after first paint: wait for the saved copy (up to 3s)
+      // rather than falling back to the slow live Calendly call.
       const read = Promise.resolve(supabaseAdmin.from('freeestimate_availability').select('times').eq('id', 1).maybeSingle())
         .then(r => r.data).catch(() => null)
-      const row = await Promise.race([read, new Promise<null>(r => setTimeout(() => r(null), 500))])
+      const row = await Promise.race([read, new Promise<null>(r => setTimeout(() => r(null), 3000))])
       if (row === null) { void read.then(r => { if (r?.times) snapshotCache = { at: Date.now(), times: r.times as string[] } }); return { times: [] as string[] } }
       const now = Date.now()
       const times = ((row?.times as string[] | null) ?? []).filter(t => Date.parse(t) > now + 5 * 60 * 1000)
