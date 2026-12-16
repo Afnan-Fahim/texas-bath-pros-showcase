@@ -177,7 +177,7 @@ function FreeEstimatePage() {
       <div className="lg:hidden">
         <picture>
         <source media="(min-width: 1024px)" srcSet={heroPhoto.url} />
-        <img src={mobilePhoto.url} width={1568} height={1264} loading="eager" decoding="async" fetchPriority="high" alt="San Antonio bathroom remodel with Christmas decorations by Texas Bath Solutions — $0 down, payments from just $115 a month, get installed before Christmas" className="w-full h-auto" />
+        <img src={mobilePhoto.url} width={1568} height={1264} loading="eager" decoding="async" fetchPriority="high" alt="San Antonio bathroom remodel with New Year's decorations by Texas Bath Solutions — $0 down, book your install for New Year's, easy in-house financing available" className="w-full h-auto" />
         </picture>
         <EstimateIntro className="px-4 pt-3 sm:px-8" points={[]} title={estimateIntroTitleMobile} titleClass="text-[20.8px] font-bold leading-snug lg:text-[17px]" />
         <TrustBadges badges={['5.0 Google', 'Lifetime Warranty', 'Local']} className="px-4 pt-2 pb-1 sm:px-8" badgeClassName="border-transparent bg-navy text-white lg:border-navy/10 lg:bg-card lg:text-navy" />
@@ -242,14 +242,17 @@ function FreeEstimatePage() {
         </form>
         <section ref={calendar} className="mt-8 scroll-mt-6 border-t border-border pt-6 lg:mt-5 lg:pt-4">
           {booked ? <div role="status"><h2 className="text-2xl font-semibold text-navy">Your appointment is confirmed</h2><p className="mt-2 text-base text-muted-foreground">Thank you! We'll message you confirmation, and text you before the visit.</p></div> : (
-            <FreeEstimateTimePicker initialTimes={initialTimes} onEnsureSaved={ensureSaved} identity={{ name: form.name, email: form.email, phone: form.phone }} onBooked={() => setBooked(true)} />
+            <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_190px] sm:items-start">
+              <FreeEstimateTimePicker initialTimes={initialTimes} onEnsureSaved={ensureSaved} identity={{ name: form.name, email: form.email, phone: form.phone }} onBooked={() => setBooked(true)} />
+              <p className="order-first rounded-xl border border-navy/15 bg-page-wash p-4 text-sm leading-relaxed text-navy sm:order-none sm:mt-5">Thank you for a wonderful year! Our installers and workers will be with their families December 23rd–January 2nd. We’ll return to serve San Antonio and surrounding areas on January 3rd, 2027!</p>
+            </div>
           )}
         </section>
       </div>
       <div className="hidden lg:sticky lg:top-5 lg:block">
         <picture>
         <source media="(min-width: 1024px)" srcSet={heroPhoto.url} />
-        <img src={mobilePhoto.url} width={1568} height={1264} loading="eager" decoding="async" alt="San Antonio bathroom remodel with Christmas decorations by Texas Bath Solutions — $0 down, payments from just $115 a month, get installed before Christmas" className="mx-auto block h-auto max-h-[46vh] w-auto max-w-full rounded-2xl shadow-card ring-1 ring-navy/5" />
+        <img src={mobilePhoto.url} width={1568} height={1264} loading="eager" decoding="async" alt="San Antonio bathroom remodel with New Year's decorations by Texas Bath Solutions — $0 down, book your install for New Year's, easy in-house financing available" className="mx-auto block h-auto max-h-[46vh] w-auto max-w-full rounded-2xl shadow-card ring-1 ring-navy/5" />
         </picture>
         <EstimateIntro className="mt-3" points={[]} title={estimateIntroTitleMobile} titleClass="text-[20.8px] font-bold leading-snug" />
         <TrustBadges badges={['5.0 Google', 'Lifetime Warranty', 'Local']} className="mt-3" badgeClassName="border-transparent bg-navy text-white" />
