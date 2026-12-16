@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils'
 import logoPhoto from '@/assets/freeestimate-logo-compact.webp.asset.json'
 import heroPhoto from '@/assets/freeestimate-shower-desktop-compact.webp.asset.json'
 import mobilePhoto from '@/assets/freeestimate-shower-mobile-compact.webp.asset.json'
-import sharePhoto from '@/assets/freeestimate-share-christmas.jpg.asset.json'
+import sharePhoto from '@/assets/freeestimate-share-newyears.jpg.asset.json'
 
 const estimateIntroTitle: ReactNode = (
   <>Next 10 Appointments Will Get An <span className="whitespace-nowrap font-bold">ADDITIONAL $500.00 OFF</span></>
