@@ -8,9 +8,9 @@ import { GoogleReviews } from "@/components/GoogleReviews";
 
 const reviews = [
   { name: "Tammy Scolnick", text: "Tammy's review" },
+  { name: "Albert Trevino", text: "Albert's review" },
   { name: "Lona Arenas", text: "Lona's review" },
   { name: "Judy Leinen", text: "Judy's review" },
-  { name: "Albert Trevino", text: "Albert's review" },
   { name: "Amelia McFarland", text: "Amelia's review" },
 ];
 
@@ -52,13 +52,13 @@ describe("Homepage Google reviews rotate in the requested customer order", () =>
 
     expect(screen.getByRole("heading", { name: "San Antonio Reviews" })).toBeTruthy();
     expect(screen.getByText("Tammy Scolnick")).toBeTruthy();
-    for (const name of ["Lona Arenas", "Judy Leinen", "Albert Trevino", "Amelia McFarland"]) {
+    for (const name of ["Albert Trevino", "Lona Arenas", "Judy Leinen", "Amelia McFarland"]) {
       clickFirstNamedButton("Next customer review");
       expect(screen.getByText(name)).toBeTruthy();
     }
   });
 
-  it("The showcase automatically advances from Tammy to Lona after seven seconds", () => {
+  it("The showcase automatically advances from Tammy to Albert after seven seconds", () => {
     vi.useFakeTimers();
     render(<GoogleReviews reviews={reviews} />);
 
@@ -66,7 +66,7 @@ describe("Homepage Google reviews rotate in the requested customer order", () =>
       vi.advanceTimersByTime(7000);
     });
 
-    expect(screen.getByText("Lona Arenas")).toBeTruthy();
+    expect(screen.getByText("Albert Trevino")).toBeTruthy();
   });
 
   it("A visitor can pause the automatic rotation", () => {

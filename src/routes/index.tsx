@@ -158,16 +158,16 @@ const GOOGLE_REVIEWS: GoogleReview[] = [
     text: "They did an exceptional job. They found a leak I didn’t know I had. Fixed it without charging anything extra. Would highly recommend this family owned company. Very happy with my new shower.",
   },
   {
+    name: "Albert Trevino",
+    text: "I got several quotes, they had the best price using the same materials than other companies, communication was great. I called them on a Sunday with questions and Justin answered. The installers Angel and Guillermo were knowledgeable, very polite and answered all our questions thoroughly. We love the way our walk-in shower turned out. I would definitely recommend them to my neighbors and friends.",
+  },
+  {
     name: "Lona Arenas",
     text: "Great company that cares about their customers. I researched several top bath companies. Those companies were $10,000.00 more for the same quality and items that we received and on top of that.. Starting with Justin. He was so helpful in setting up our bathtub replacement. He listened to what we were looking for and gave us a great price. Angel and Luis were very professional and did an amazing job. They covered the floor where they walked and made sure everything was cleaned up before they left. They asked me where I wanted the chair(height) and the hand rails. Very professional. If I could, I would give them more than 5 stars. I highly recommend them.",
   },
   {
     name: "Judy Leinen",
     text: "I was completely satisfied with this company! They are honest, and the materials and workmanship were top notch. I was impressed by Josiah, the 1st person I met who presented his company with integrity and fair pricing. I wanted a tub/shower conversion to step-in shower. Angel & Guillermo the installers were hard workers committed to one day completion, and customer satisfaction. I would recommend Texas Bath Solutions to anyone who is thinking of getting a remodel.",
-  },
-  {
-    name: "Albert Trevino",
-    text: "I got several quotes, they had the best price using the same materials than other companies, communication was great. I called them on a Sunday with questions and Justin answered. The installers Angel and Guillermo were knowledgeable, very polite and answered all our questions thoroughly. We love the way our walk-in shower turned out. I would definitely recommend them to my neighbors and friends.",
   },
   {
     name: "Amelia McFarland",
