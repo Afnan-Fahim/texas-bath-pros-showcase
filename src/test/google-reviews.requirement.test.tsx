@@ -1,13 +1,10 @@
-// @ts-expect-error Bun supplies this test module at runtime; its global types change the app's fetch types.
-import { afterAll, afterEach, beforeEach, describe, expect, it, jest } from "bun:test";
-import { GlobalRegistrator } from "@happy-dom/global-registrator";
+// @vitest-environment happy-dom
+import { act } from "react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { GoogleReviews } from "@/components/GoogleReviews";
 
-GlobalRegistrator.register();
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-
-const { act } = await import("react");
-const { cleanup, fireEvent, render, screen } = await import("@testing-library/react");
-const { GoogleReviews } = await import("@/components/GoogleReviews");
 
 const reviews = [
   { name: "Tammy Scolnick", text: "Tammy's review" },
@@ -47,11 +44,7 @@ describe("Homepage Google reviews rotate in the requested customer order", () =>
 
   afterEach(() => {
     cleanup();
-    jest.useRealTimers();
-  });
-
-  afterAll(() => {
-    GlobalRegistrator.unregister();
+    vi.useRealTimers();
   });
 
   it("A visitor can move through all five customers in the requested order", () => {
@@ -66,23 +59,23 @@ describe("Homepage Google reviews rotate in the requested customer order", () =>
   });
 
   it("The showcase automatically advances from Tammy to Lona after seven seconds", () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     render(<GoogleReviews reviews={reviews} />);
 
     act(() => {
-      jest.advanceTimersByTime(7000);
+      vi.advanceTimersByTime(7000);
     });
 
     expect(screen.getByText("Lona Arenas")).toBeTruthy();
   });
 
   it("A visitor can pause the automatic rotation", () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     render(<GoogleReviews reviews={reviews} />);
 
     fireEvent.click(screen.getByRole("button", { name: "Pause reviews" }));
     act(() => {
-      jest.advanceTimersByTime(14000);
+      vi.advanceTimersByTime(14000);
     });
 
     expect(screen.getByText("Tammy Scolnick")).toBeTruthy();
@@ -90,12 +83,12 @@ describe("Homepage Google reviews rotate in the requested customer order", () =>
   });
 
   it("The showcase stays on Tammy for a visitor who prefers reduced motion", () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     setReducedMotion(true);
     render(<GoogleReviews reviews={reviews} />);
 
     act(() => {
-      jest.advanceTimersByTime(14000);
+      vi.advanceTimersByTime(14000);
     });
 
     expect(screen.getByText("Tammy Scolnick")).toBeTruthy();
