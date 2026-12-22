@@ -1105,10 +1105,10 @@ const OFFERS: Offer[] = [
   },
   {
     amount: "$500 Off",
-    headline: "Summer Sale",
+    headline: "2027 New Years Remodel Sale",
     sub: "Limited-time savings on any shower remodel",
     detail:
-      "Beat the San Antonio heat with a brand-new shower. Save $500 on any complete acrylic or Onyx shower remodel booked during our Summer Sale — light marble walls, rain shower head, and matte black glass barn doors available.",
+      "Start the new year with a brand-new shower. Save $500 on any complete acrylic or Onyx shower remodel booked during our 2027 New Years Remodel Sale — light marble walls, rain shower head, and matte black glass barn doors available.",
     image: offerSummer,
     badge: "Limited Time",
   },
